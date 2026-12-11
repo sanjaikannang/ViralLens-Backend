@@ -1,5 +1,7 @@
 import { Router } from "express";
 import { authRoutes } from "./auth.routes";
+import { chatRoutes } from "./chat.routes";
+import { documentRoutes } from "./document.routes";
 import { healthRoutes } from "./health.routes";
 import type { RouteDefinition } from "../types/route.types";
 
@@ -8,10 +10,11 @@ interface RouteModule {
     routes: RouteDefinition[];
 }
 
-// To add a feature later (documents, chat), add one line here.
 const routeModules: RouteModule[] = [
     { basePath: "/api/health", routes: healthRoutes },
     { basePath: "/api/auth", routes: authRoutes },
+    { basePath: "/api/documents", routes: documentRoutes },
+    { basePath: "/api/chats", routes: chatRoutes },
 ];
 
 export function buildApiRouter(): Router {
