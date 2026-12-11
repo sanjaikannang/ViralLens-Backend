@@ -13,3 +13,20 @@ export const COOKIE = {
     ACCESS_PATH: "/",
     REFRESH_PATH: "/api/auth",
 } as const;
+
+export const UPLOAD = {
+    MAX_FILE_SIZE_BYTES: 20 * 1024 * 1024, // 20 MB
+    ALLOWED_EXTENSIONS: [".pdf", ".txt", ".md", ".csv"] as const,
+} as const;
+
+export const RAG = {
+    TEXT_CHUNK_MAX_CHARS: 1000,
+    TEXT_CHUNK_OVERLAP_CHARS: 150,
+    TABLE_CHUNK_MAX_CHARS: 1800,
+    EMBEDDING_BATCH_SIZE: 20,
+    VECTOR_TOP_K: 8,
+    VECTOR_NUM_CANDIDATES: 100,
+    // Atlas cosine vectorSearchScore is (1 + cos) / 2, so orthogonal vectors score 0.50.
+    MIN_VECTOR_SCORE: 0.58,
+    HISTORY_TURNS_LIMIT: 6,
+} as const;
